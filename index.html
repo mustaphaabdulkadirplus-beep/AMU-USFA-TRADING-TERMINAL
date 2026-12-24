@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0">
+
+  <meta name="theme-color"
+        content="#FFFFFF">
+
+  <title>
+    AMU’USFA TRADING TERMINAL
+  </title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- APPLICATION HEADER -->
+
+  <header class="header">
+
+    <div class="brand">
+
+      <span class="crown">♛</span>
+
+      <div>
+        <h1>AMU’USFA</h1>
+        <p>TRADING TERMINAL™</p>
+      </div>
+
+    </div>
+
+    <button
+      id="themeBtn"
+      aria-label="Switch to dark mode">
+
+      ☾
+
+    </button>
+
+  </header>
+
+  <main class="container">
+
+    <!-- DASHBOARD -->
+
+    <section
+      id="dashboard"
+      class="page active">
+
+      <div class="welcome">
+
+        <h2>Trading Dashboard</h2>
+
+        <p>
+          Discipline • Strategy • Knowledge
+        </p>
+
+      </div>
+
+      <!-- ACCOUNT STATISTICS -->
+
+      <div class="cards">
+
+        <article class="card">
+          <h3>Account Balance</h3>
+          <strong>$100,000.00</strong>
+          <p>Demo Account</p>
+        </article>
+
+        <article class="card">
+          <h3>Total Profit</h3>
+          <strong>$0.00</strong>
+          <p>Performance</p>
+        </article>
+
+        <article class="card">
+          <h3>Win Rate</h3>
+          <strong>0%</strong>
+          <p>Trading Statistics</p>
+        </article>
+
+        <article class="card">
+          <h3>Total Trades</h3>
+          <strong>0</strong>
+          <p>Recorded Trades</p>
+        </article>
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+
+      <div class="quick-actions">
+
+        <button data-page="markets">
+          Markets
+        </button>
+
+        <button data-page="trading">
+          New Trade
+        </button>
+
+        <button data-page="journal">
+          Trading Journal
+        </button>
+
+      </div>
+
+      <div class="dashboard-grid">
+
+        <!-- PROFESSIONAL CHART ENGINE -->
+
+        <div class="card chart-panel">
+
+          <div class="panel-header">
+
+            <div>
+
+              <h3 id="chartTitle">
+                XAUUSD
+              </h3>
+
+              <p id="chartSubtitle">
+                Gold / US Dollar
+              </p>
+
+            </div>
+
+            <span
+              id="chartTimeframe"
+              class="timeframe">
+
+              M15
+
+            </span>
+
+          </div>
+
+          <!-- MARKET SELECTOR -->
+
+          <div class="chart-controls">
+
+            <label for="chartMarket">
+              Market
+            </label>
+
+            <select id="chartMarket">
+
+              <option value="XAUUSD">
+                XAUUSD
+              </option>
+
+              <option value="EURUSD">
+                EURUSD
+              </option>
+
+              <option value="GBPUSD">
+                GBPUSD
+              </option>
+
+              <option value="BTCUSD">
+                BTCUSD
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- TIMEFRAME SELECTOR -->
+
+          <div class="chart-timeframes">
+
+            <button
+              class="chart-tf"
+              data-timeframe="M1">
+
+              M1
+
+            </button>
+
+            <button
+              class="chart-tf"
+              data-timeframe="M5">
+
+              M5
+
+            </button>
+
+            <button
+              class="chart-tf active"
+              data-timeframe="M15">
+
+              M15
+
+            </button>
+
+            <button
+              class="chart-tf"
+              data-timeframe="H1">
+
+              H1
+
+            </button>
+
+            <button
+              class="chart-tf"
+              data-timeframe="H4">
+
+              H4
+
+            </button>
+
+          </div>
+
+          <!-- CHART DISPLAY -->
+
+          <div class="chart-display">
+
+            <canvas
+              id="marketChart"
+              width="900"
+              height="400"
+              aria-label="Demo candlestick chart">
+
+              Demo candlestick chart.
+
+            </canvas>
+
+          </div>
+
+          <p
+            id="chartStatus"
+            aria-live="polite">
+
+            Demo chart — not live market data.
+
+          </p>
+
+        </div>
+
+        <!-- DASHBOARD WATCHLIST -->
+
+        <div class="card">
+
+          <h3>Market Watchlist</h3>
+
+          <p>Demo Market Prices</p>
+
+          <div class="market-row">
+            <strong>XAUUSD</strong>
+            <span>Gold</span>
+          </div>
+
+          <div class="market-row">
+            <strong>EURUSD</strong>
+            <span>Forex</span>
+          </div>
+
+          <div class="market-row">
+            <strong>GBPUSD</strong>
+            <span>Forex</span>
+          </div>
+
+          <div class="market-row">
+            <strong>BTCUSD</strong>
+            <span>Crypto</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MARKETS PAGE -->
+
+    <section id="markets" class="page">
+
+      <div class="welcome">
+
+        <h2>Markets</h2>
+
+        <p>
+          Professional Market Watchlist
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>Market Overview</h3>
+
+            <p>
+              Demo prices only — not live
+            </p>
+
+          </div>
+
+          <button
+            id="refreshMarketsBtn"
+            disabled>
+
+            Refresh
+
+          </button>
+
+        </div>
+
+        <p id="marketStatus">
+
+          Demo Market Data
+
+        </p>
+
+      </div>
+
+      <!-- XAUUSD -->
+
+      <article class="card market-card">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>XAUUSD</h3>
+
+            <p>Gold / US Dollar</p>
+
+          </div>
+
+          <span class="market-change">
+            +0.45%
+          </span>
+
+        </div>
+
+        <div class="market-prices">
+
+          <div>
+
+            <small>SELL</small>
+
+            <strong id="xauSell">
+              2650.00
+            </strong>
+
+          </div>
+
+          <div>
+
+            <small>BUY</small>
+
+            <strong id="xauBuy">
+              2650.30
+            </strong>
+
+          </div>
+
+        </div>
+
+        <p>Market: Demo</p>
+
+      </article>
+
+      <!-- EURUSD -->
+
+      <article class="card market-card">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>EURUSD</h3>
+
+            <p>Euro / US Dollar</p>
+
+          </div>
+
+          <span class="market-change">
+            +0.12%
+          </span>
+
+        </div>
+
+        <div class="market-prices">
+
+          <div>
+
+            <small>SELL</small>
+
+            <strong id="eurSell">
+              1.08500
+            </strong>
+
+          </div>
+
+          <div>
+
+            <small>BUY</small>
+
+            <strong id="eurBuy">
+              1.08520
+            </strong>
+
+          </div>
+
+        </div>
+
+        <p>Market: Demo</p>
+
+      </article>
+
+      <!-- GBPUSD -->
+
+      <article class="card market-card">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>GBPUSD</h3>
+
+            <p>British Pound / US Dollar</p>
+
+          </div>
+
+          <span class="market-change">
+            -0.08%
+          </span>
+
+        </div>
+
+        <div class="market-prices">
+
+          <div>
+
+            <small>SELL</small>
+
+            <strong id="gbpSell">
+              1.27000
+            </strong>
+
+          </div>
+
+          <div>
+
+            <small>BUY</small>
+
+            <strong id="gbpBuy">
+              1.27020
+            </strong>
+
+          </div>
+
+        </div>
+
+        <p>Market: Demo</p>
+
+      </article>
+
+      <!-- BTCUSD -->
+
+      <article class="card market-card">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>BTCUSD</h3>
+
+            <p>Bitcoin / US Dollar</p>
+
+          </div>
+
+          <span class="market-change">
+            +1.25%
+          </span>
+
+        </div>
+
+        <div class="market-prices">
+
+          <div>
+
+            <small>SELL</small>
+
+            <strong id="btcSell">
+              95000.00
+            </strong>
+
+          </div>
+
+          <div>
+
+            <small>BUY</small>
+
+            <strong id="btcBuy">
+              95010.00
+            </strong>
+
+          </div>
+
+        </div>
+
+        <p>Market: Demo</p>
+
+      </article>
+
+    </section>
+
+    <!-- TRADING PAGE -->
+
+    <section id="trading" class="page">
+
+      <h2>Trading</h2>
+
+      <p>Professional Order Panel</p>
+
+      <div class="card">
+
+        <h3>XAUUSD</h3>
+
+        <div class="trade-buttons">
+
+          <button
+            class="sell-btn"
+            disabled>
+
+            SELL
+
+          </button>
+
+          <button
+            class="buy-btn"
+            disabled>
+
+            BUY
+
+          </button>
+
+        </div>
+
+        <p>
+          Order execution coming soon.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- JOURNAL PAGE -->
+
+    <section id="journal" class="page">
+
+      <h2>Trading Journal</h2>
+
+      <p>
+        Record and analyze your trades.
+      </p>
+
+      <div class="card">
+
+        <h3>Trading History</h3>
+
+        <p>No trades recorded yet.</p>
+
+      </div>
+
+    </section>
+
+    <!-- SETTINGS PAGE -->
+
+    <section id="settings" class="page">
+
+      <h2>Settings</h2>
+
+      <p>Customize your terminal.</p>
+
+      <div class="card">
+
+        <h3>Appearance</h3>
+
+        <button id="settingsThemeBtn">
+
+          Change Theme
+
+        </button>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Language</h3>
+
+        <p>
+          English / Hausa — Coming soon.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Application</h3>
+
+        <p>
+          AMU’USFA TRADING TERMINAL™
+        </p>
+
+        <p>Version 0.5</p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- NAVIGATION -->
+
+  <nav class="navigation">
+
+    <button
+      class="nav-btn active"
+      data-page="dashboard"
+      aria-current="page">
+
+      <span>▦</span>
+      <small>Dashboard</small>
+
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="markets">
+
+      <span>⌁</span>
+      <small>Markets</small>
+
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="trading">
+
+      <span>⇄</span>
+      <small>Trading</small>
+
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="journal">
+
+      <span>▤</span>
+      <small>Journal</small>
+
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="settings">
+
+      <span>⚙</span>
+      <small>Settings</small>
+
+    </button>
+
+  </nav>
+
+  <!-- JAVASCRIPT -->
+
+  <script src="app.js" defer></script>
+
+</body>
+
+</html>
