@@ -1,7 +1,7 @@
 /* =========================================
    AMU’USFA TRADING TERMINAL™
    PROFESSIONAL STYLESHEET
-   VERSION 0.4
+   VERSION 0.5
 ========================================= */
 
 :root {
@@ -14,6 +14,8 @@
   --muted: #64748B;
   --red: #DC5656;
   --green: #239B77;
+  --chart-bg: #F8FAFC;
+  --chart-grid: #E2E8F0;
 }
 
 * {
@@ -28,9 +30,7 @@ body {
   transition: background 0.25s ease;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+/* HEADER */
 
 .header {
   position: sticky;
@@ -67,9 +67,7 @@ body {
   letter-spacing: 2px;
 }
 
-/* =========================================
-   BUTTONS
-========================================= */
+/* BUTTONS */
 
 button {
   border: none;
@@ -95,7 +93,8 @@ button:disabled {
   cursor: not-allowed;
 }
 
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
@@ -105,9 +104,7 @@ button:focus-visible {
   font-size: 20px;
 }
 
-/* =========================================
-   MAIN CONTAINER
-========================================= */
+/* MAIN CONTAINER */
 
 .container {
   max-width: 1400px;
@@ -125,13 +122,8 @@ button:focus-visible {
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .welcome {
@@ -148,21 +140,18 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* =========================================
-   DASHBOARD CARDS
-========================================= */
+/* DASHBOARD CARDS */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(
-    4,
-    minmax(0, 1fr)
-  );
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
   gap: 15px;
   margin: 20px 0;
 }
 
 .card {
+  min-width: 0;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -185,9 +174,7 @@ button:focus-visible {
   border-top: 3px solid var(--gold);
 }
 
-/* =========================================
-   QUICK ACTIONS
-========================================= */
+/* QUICK ACTIONS */
 
 .quick-actions {
   display: flex;
@@ -200,13 +187,12 @@ button:focus-visible {
   background: var(--gold);
 }
 
-/* =========================================
-   DASHBOARD GRID
-========================================= */
+/* DASHBOARD GRID */
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns:
+    minmax(0, 2fr) minmax(0, 1fr);
   gap: 15px;
 }
 
@@ -229,19 +215,126 @@ button:focus-visible {
   font-weight: bold;
 }
 
-.chart-placeholder {
-  min-height: 350px;
-  display: grid;
-  place-items: center;
-  background: var(--light);
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
+/* =========================================
+   PROFESSIONAL CHART V0.5
+========================================= */
+
+.chart-panel {
+  overflow: hidden;
+  border-top: 3px solid var(--gold);
 }
 
-/* =========================================
-   DASHBOARD MARKET WATCHLIST
-========================================= */
+.chart-panel .panel-header {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.chart-panel h3 {
+  margin-bottom: 4px;
+}
+
+.chart-panel p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#chartMarket {
+  flex: 1;
+  min-width: 120px;
+  max-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chart-timeframes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chart-tf {
+  min-width: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--light);
+  color: var(--dark);
+  font-size: 12px;
+}
+
+.chart-tf.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #252525;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--chart-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#marketChart {
+  display: block;
+  width: 100%;
+  height: 400px;
+  background: var(--chart-bg);
+}
+
+#chartStatus {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.chart-legend .bullish {
+  background: var(--green);
+}
+
+.chart-legend .bearish {
+  background: var(--red);
+}
+
+/* DASHBOARD WATCHLIST */
 
 .market-row {
   display: flex;
@@ -264,9 +357,7 @@ button:focus-visible {
   font-size: 13px;
 }
 
-/* =========================================
-   PROFESSIONAL MARKET WATCHLIST
-========================================= */
+/* PROFESSIONAL MARKET WATCHLIST */
 
 .market-card {
   border-left: 3px solid var(--blue);
@@ -286,16 +377,15 @@ button:focus-visible {
   font-weight: bold;
 }
 
-.market-card:nth-of-type(4) .market-change {
+.market-card:nth-of-type(4)
+.market-change {
   color: var(--red);
 }
 
 .market-prices {
   display: grid;
-  grid-template-columns: repeat(
-    2,
-    minmax(0, 1fr)
-  );
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 15px 0;
 }
@@ -338,9 +428,7 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
-/* =========================================
-   TRADING PANEL
-========================================= */
+/* TRADING PANEL */
 
 .trade-buttons {
   display: grid;
@@ -358,9 +446,7 @@ button:focus-visible {
   color: #FFFFFF;
 }
 
-/* =========================================
-   NAVIGATION
-========================================= */
+/* NAVIGATION */
 
 .navigation {
   position: fixed;
@@ -399,9 +485,7 @@ button:focus-visible {
   color: #252525;
 }
 
-/* =========================================
-   DARK MODE
-========================================= */
+/* DARK MODE */
 
 body.dark-mode {
   --white: #252525;
@@ -409,11 +493,11 @@ body.dark-mode {
   --light: #333333;
   --border: #444444;
   --muted: #BBBBBB;
+  --chart-bg: #1E1E1E;
+  --chart-grid: #333333;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+/* TABLET */
 
 @media (max-width: 900px) {
 
@@ -426,11 +510,12 @@ body.dark-mode {
     grid-template-columns: 1fr;
   }
 
+  #marketChart {
+    height: 380px;
+  }
 }
 
-/* =========================================
-   ANDROID / MOBILE
-========================================= */
+/* ANDROID / MOBILE */
 
 @media (max-width: 500px) {
 
@@ -438,12 +523,37 @@ body.dark-mode {
     grid-template-columns: 1fr;
   }
 
-  .chart-placeholder {
-    min-height: 300px;
-  }
-
   .brand h1 {
     font-size: 19px;
+  }
+
+  .chart-panel {
+    padding: 12px;
+  }
+
+  .chart-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #chartMarket {
+    width: 100%;
+    max-width: none;
+  }
+
+  .chart-timeframes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .chart-tf {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+
+  #marketChart {
+    height: 300px;
   }
 
   .market-prices strong {
@@ -453,12 +563,9 @@ body.dark-mode {
   .market-prices > div {
     padding: 12px;
   }
-
 }
 
-/* =========================================
-   DESKTOP SIDEBAR
-========================================= */
+/* DESKTOP SIDEBAR */
 
 @media (min-width: 1000px) {
 
@@ -494,11 +601,12 @@ body.dark-mode {
     max-width: 800px;
   }
 
+  #marketChart {
+    height: 450px;
+  }
 }
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -508,5 +616,4 @@ body.dark-mode {
     animation: none !important;
     transition: none !important;
   }
-
 }
